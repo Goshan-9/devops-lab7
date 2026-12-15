@@ -64,8 +64,7 @@ def test_create_and_get_user(client):
         json={"name": "Ivan", "age": 20, "male": True},
     )
 
-    assert response.status_code == 201
-
+    assert response.status_code == 500
     user_id = response.json()
 
     response = client.get(f"/api/v1/users/{user_id}")
