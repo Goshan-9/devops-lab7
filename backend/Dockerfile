@@ -1,0 +1,15 @@
+FROM python:3.12
+
+WORKDIR /app
+
+ENV PYTHONPATH=/app/src
+
+RUN pip install --no-cache-dir pdm
+
+COPY pyproject.toml pdm.lock README.md ./
+
+COPY src ./src
+
+RUN pdm install --prod
+
+ENTRYPOINT ["pdm", "run", "python", "-m", "user_backend"]
